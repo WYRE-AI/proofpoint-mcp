@@ -39,6 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `proofpoint_router` meta-tool for intent-based tool discovery via keyword matching
 - `src/utils/categories.ts` with tool category definitions and intent routing
 
+### Changed
+
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
+
 ## [1.0.0] - 2026-03-10
 
 ### Added
