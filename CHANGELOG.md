@@ -7,7 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Fixed
+
+- **The HTTP transport no longer exits on a malformed request (WYREAI-741).** The request
+  target was parsed against the client-supplied `Host` header, and a value that does not parse
+  (or a target such as `//`) threw inside the request listener before authentication. The
+  target is now parsed against a fixed base, so `Host` is no longer consulted, and a target
+  that still cannot be parsed gets a `400` JSON response while the server keeps running.
 
 - Gateway mode now reads `X-Proofpoint-Cluster-Url`. `startHttpTransport` extracted `servicePrincipal`/`serviceSecret` from headers but hardcoded `baseUrl` from `PROOFPOINT_BASE_URL` (or the enterprise TAP default), ignoring any cluster URL the gateway sent — so a Proofpoint Essentials tenant or any non-default host silently got routed to the wrong API regardless of what was configured. The header is optional and still falls back to `PROOFPOINT_BASE_URL` / the default host, so single-tenant/env-mode deployments are unaffected. The credential-resolution logic that used to be inlined in the HTTP handler is now `resolveGatewayCredentials()` in `src/utils/client.ts`, covered by `src/__tests__/gateway-credentials.test.ts`.
 
