@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The production image upgrades Alpine packages at build time and removes `npm` and `npx` from the runtime stage. The container runs `node dist/index.js` directly, so runtime behavior is unchanged.
+
 ### Fixed
 
 - Gateway mode now reads `X-Proofpoint-Cluster-Url`. `startHttpTransport` extracted `servicePrincipal`/`serviceSecret` from headers but hardcoded `baseUrl` from `PROOFPOINT_BASE_URL` (or the enterprise TAP default), ignoring any cluster URL the gateway sent — so a Proofpoint Essentials tenant or any non-default host silently got routed to the wrong API regardless of what was configured. The header is optional and still falls back to `PROOFPOINT_BASE_URL` / the default host, so single-tenant/env-mode deployments are unaffected. The credential-resolution logic that used to be inlined in the HTTP handler is now `resolveGatewayCredentials()` in `src/utils/client.ts`, covered by `src/__tests__/gateway-credentials.test.ts`.
