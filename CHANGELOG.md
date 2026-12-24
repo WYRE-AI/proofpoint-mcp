@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The production image upgrades Alpine packages at build time and removes `npm` and `npx` from the runtime stage. The container runs `node dist/index.js` directly, so runtime behavior is unchanged.
+
 ### Security
 
 - Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+- Lockfile security updates from the Trivy image scan fix, landed on `main` with #84: `@hono/node-server` 1.19.11 to 2.1.8, `@modelcontextprotocol/sdk` 1.30.1 to 1.32.2, `hono` 4.12.7 to 4.13.18, and patched transitive packages (`body-parser`, `express-rate-limit`, `fast-uri`, `qs`, `path-to-regexp`, `ip-address` and others).
 
 ### Fixed
 
